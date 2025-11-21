@@ -49,7 +49,7 @@
 
 # This should be the only variable you may be concerned about 
 
-IOS_min_version := 14.4
+IOS_min_version := 16.4
 
 #######################################################################
 #
@@ -148,7 +148,7 @@ $(HOST_dir):
 	mkdir -p $@ && cd $@ ; \
 	export OTHER_CONFIG="$(CONFIG_flags)" ; \
 	export CFLAGS="$(OPT_cflags)" ; \
-	export CXXFLAGS="-stdlib=libc++ -std=c++11 $(OPT_cflags)" ; \
+	export CXXFLAGS="-stdlib=libc++ -std=c++17 $(OPT_cflags)" ; \
 	$(ICU_configure) --prefix=$(ICU_destination) $${OTHER_CONFIG} ; \
 	$(MAKE_PARALLEL) ; \
 	$(MAKE_PARALLEL) install 
@@ -164,7 +164,7 @@ mac: $(DIR)
 	cd $(DIR) ; \
 	export OTHER_CONFIG="$(CONFIG_flags)" ; \
 	export CFLAGS="$(ARCHS) $(OPT_cflags)" ; \
-	export CXXFLAGS="-stdlib=libc++ -std=c++11 $${CFLAGS} " ;\
+	export CXXFLAGS="-stdlib=libc++ -std=c++17 $${CFLAGS} " ;\
 	export LDFLAGS="-stdlib=libc++ -Wl,-dead_strip -lstdc++ $(ARCHS)" ; \
 	$(ICU_configure) --host $(ICU_host) $${OTHER_CONFIG} $(CROSS) ; \
 	$(MAKE_PARALLEL) 
@@ -201,7 +201,7 @@ catalyst: $(DIR)
 	cd $(DIR) ; \
 	export OTHER_CONFIG="$(CONFIG_ios_flags)" ; \
 	export CFLAGS="$(ARCH_cflags) -target $(TGT)-apple-ios$(IOS_min_version)-macabi $(ICU_cflags) $(OPT_cflags)" ; \
-	export CXXFLAGS="-stdlib=libc++ -std=c++11 $${CFLAGS}" ; \
+	export CXXFLAGS="-stdlib=libc++ -std=c++17 $${CFLAGS}" ; \
 	export LDFLAGS="-stdlib=libc++ -Wl,-dead_strip -lstdc++ $(IOS_cflags) " ; \
 	$(ICU_configure) --host=$(HOST_build) $${OTHER_CONFIG} $(CROSS) ; \
 	sed 's/^#DATASUBDIR =/DATASUBDIR =/g' < Makefile > .tmp; mv .tmp Makefile ; \
@@ -246,7 +246,7 @@ $(BUILD_dir)/ios_arm64:
 	mkdir -p $@ && cd $@ ; \
 	export OTHER_CONFIG="$(CONFIG_ios_flags)" ; \
 	export CFLAGS="-isysroot $(SDK_dev) -I$(SDK_dev)/usr/include/ -I./include/ -arch $(ARCH) $(IOS_cflags) $(ICU_cflags) $(OPT_cflags)" ; \
-	export CXXFLAGS="-stdlib=libc++ -std=c++11 $${CFLAGS}" ; \
+	export CXXFLAGS="-stdlib=libc++ -std=c++17 $${CFLAGS}" ; \
 	export LDFLAGS="-stdlib=libc++ -L$(SDK_dev)/usr/lib/ -isysroot $(SDK_dev) -Wl,-dead_strip $(IOS_cflags) -lstdc++" ; \
 	$(ICU_configure) --host=$(HOST_arm) $${OTHER_CONFIG} $(CROSS) ; \
 	$(MAKE_PARALLEL) 
@@ -255,7 +255,7 @@ simulator: $(DIR)
 	cd $(DIR) ;\
 	export OTHER_CONFIG="$(CONFIG_ios_flags)" ; \
 	export CFLAGS="$(ARCH_cflags) -target $(TGT)-apple-ios$(IOS_min_version)-simulator -isysroot $(SDK_sim) -I$(SDK_sim)/usr/include/ -I./include/ $(ARCH_cflags) $(ICU_cflags) $(OPT_cflags)" ;\
-	export CXXFLAGS="-stdlib=libc++ -std=c++11 $${CFLAGS}" ;\
+	export CXXFLAGS="-stdlib=libc++ -std=c++17 $${CFLAGS}" ;\
 	export LDFLAGS="-stdlib=libc++ -L$(SDK_sim)/usr/lib/ -isysroot $(SDK_sim) -Wl,-dead_strip $(IOS_cflags) -lstdc++" ;\
 	$(ICU_configure) --host=$(CONFIG_HOST) $${OTHER_CONFIG} $(CROSS) ;\
 	$(MAKE_PARALLEL)
