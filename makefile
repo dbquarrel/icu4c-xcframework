@@ -128,7 +128,7 @@ ICU_cflags := -I$(ICU_destination)/include/
 ICU_configure := $(ICU_root)/source/configure
 
 # what libraries we want to snarf out of ICU
-ICU_libs := libicuuc.a libicui18n.a libicuio.a libicudata.a
+ICU_libs := libicuuc.a libicui18n.a libicudata.a
 
 CROSS := --with-cross-build=$(MASTER_root)/$(HOST_dir)
 
@@ -149,6 +149,7 @@ $(HOST_dir):
 	export OTHER_CONFIG="$(CONFIG_flags)" ; \
 	export CFLAGS="$(OPT_cflags)" ; \
 	export CXXFLAGS="-stdlib=libc++ -std=c++17 $(OPT_cflags)" ; \
+	export ICU_DATA_FILTER_FILE="$(MASTER_root)/datafilter.json" ; \
 	$(ICU_configure) --prefix=$(ICU_destination) $${OTHER_CONFIG} ; \
 	$(MAKE_PARALLEL) ; \
 	$(MAKE_PARALLEL) install 
@@ -166,6 +167,7 @@ mac: $(DIR)
 	export CFLAGS="$(ARCHS) $(OPT_cflags)" ; \
 	export CXXFLAGS="-stdlib=libc++ -std=c++17 $${CFLAGS} " ;\
 	export LDFLAGS="-stdlib=libc++ -Wl,-dead_strip -lstdc++ $(ARCHS)" ; \
+	export ICU_DATA_FILTER_FILE="$(MASTER_root)/datafilter.json" ; \
 	$(ICU_configure) --host $(ICU_host) $${OTHER_CONFIG} $(CROSS) ; \
 	$(MAKE_PARALLEL) 
 
@@ -203,6 +205,7 @@ catalyst: $(DIR)
 	export CFLAGS="$(ARCH_cflags) -target $(TGT)-apple-ios$(IOS_min_version)-macabi $(ICU_cflags) $(OPT_cflags)" ; \
 	export CXXFLAGS="-stdlib=libc++ -std=c++17 $${CFLAGS}" ; \
 	export LDFLAGS="-stdlib=libc++ -Wl,-dead_strip -lstdc++ $(IOS_cflags) " ; \
+	export ICU_DATA_FILTER_FILE="$(MASTER_root)/datafilter.json" ; \
 	$(ICU_configure) --host=$(HOST_build) $${OTHER_CONFIG} $(CROSS) ; \
 	sed 's/^#DATASUBDIR =/DATASUBDIR =/g' < Makefile > .tmp; mv .tmp Makefile ; \
 	$(MAKE_PARALLEL) 
@@ -248,6 +251,7 @@ $(BUILD_dir)/ios_arm64:
 	export CFLAGS="-isysroot $(SDK_dev) -I$(SDK_dev)/usr/include/ -I./include/ -arch $(ARCH) $(IOS_cflags) $(ICU_cflags) $(OPT_cflags)" ; \
 	export CXXFLAGS="-stdlib=libc++ -std=c++17 $${CFLAGS}" ; \
 	export LDFLAGS="-stdlib=libc++ -L$(SDK_dev)/usr/lib/ -isysroot $(SDK_dev) -Wl,-dead_strip $(IOS_cflags) -lstdc++" ; \
+	export ICU_DATA_FILTER_FILE="$(MASTER_root)/datafilter.json" ; \
 	$(ICU_configure) --host=$(HOST_arm) $${OTHER_CONFIG} $(CROSS) ; \
 	$(MAKE_PARALLEL) 
 
@@ -257,6 +261,7 @@ simulator: $(DIR)
 	export CFLAGS="$(ARCH_cflags) -target $(TGT)-apple-ios$(IOS_min_version)-simulator -isysroot $(SDK_sim) -I$(SDK_sim)/usr/include/ -I./include/ $(ARCH_cflags) $(ICU_cflags) $(OPT_cflags)" ;\
 	export CXXFLAGS="-stdlib=libc++ -std=c++17 $${CFLAGS}" ;\
 	export LDFLAGS="-stdlib=libc++ -L$(SDK_sim)/usr/lib/ -isysroot $(SDK_sim) -Wl,-dead_strip $(IOS_cflags) -lstdc++" ;\
+	export ICU_DATA_FILTER_FILE="$(MASTER_root)/datafilter.json" ; \
 	$(ICU_configure) --host=$(CONFIG_HOST) $${OTHER_CONFIG} $(CROSS) ;\
 	$(MAKE_PARALLEL)
 
