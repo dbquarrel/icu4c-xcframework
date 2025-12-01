@@ -49,7 +49,7 @@
 
 # This should be the only variable you may be concerned about 
 
-IOS_min_version := 16.4
+IOS_min_version := 16.0
 
 #######################################################################
 #
